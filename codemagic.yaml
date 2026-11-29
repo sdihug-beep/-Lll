@@ -9,7 +9,7 @@ workflows:
       - name: Unzip Project
         script: unzip -o nidaa-x.zip
       - name: Fix Duplicate Permissions
-        script: sed -i '/android\.permission\.BLUETOOTH"/d; /android\.permission\.BLUETOOTH_ADMIN"/d' config.xml
+        script: python3 -c "txt = open('config.xml').read(); txt = '\n'.join([l for l in txt.splitlines() if 'permission.BLUETOOTH\"' not in l and 'permission.BLUETOOTH_ADMIN\"' not in l]); open('config.xml', 'w').write(txt)"
       - name: Install Android Build Tools
         script: yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2"
       - name: Install Cordova
