@@ -1,15 +1,13 @@
 workflows:
   cordova-android:
-    name: Build NidaaX APK
+    name: Build NidaaX v2 APK
     max_build_duration: 30
     environment:
       node: 18
       java: 17
     scripts:
       - name: Unzip Project
-        script: unzip -o nidaa-x.zip
-      - name: Fix Duplicate Permissions
-        script: python3 -c "txt = open('config.xml').read(); txt = '\n'.join([l for l in txt.splitlines() if 'permission.BLUETOOTH\"' not in l and 'permission.BLUETOOTH_ADMIN\"' not in l]); open('config.xml', 'w').write(txt)"
+        script: unzip -o nidaa-x-v2.zip
       - name: Install Android Build Tools
         script: yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2"
       - name: Install Cordova
