@@ -6,6 +6,8 @@ workflows:
       node: 18
       java: 17
     scripts:
+      - name: Unzip Project
+        script: unzip -o nidaa-x.zip
       - name: Install Cordova
         script: npm install -g cordova
       - name: Add Android Platform
