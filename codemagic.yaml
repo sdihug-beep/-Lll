@@ -8,6 +8,8 @@ workflows:
     scripts:
       - name: Unzip Project
         script: unzip -o nidaa-x.zip
+      - name: Install Android Build Tools
+        script: yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2"
       - name: Install Cordova
         script: npm install -g cordova
       - name: Add Android Platform
