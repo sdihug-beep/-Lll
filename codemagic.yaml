@@ -1,0 +1,16 @@
+workflows:
+  cordova-android:
+    name: Build NidaaX APK
+    max_build_duration: 30
+    environment:
+      node: 18
+      java: 17
+    scripts:
+      - name: Install Cordova
+        script: npm install -g cordova
+      - name: Add Android Platform
+        script: cordova platform add android@12.0.1
+      - name: Build Debug APK
+        script: cordova build android
+    artifacts:
+      - platforms/android/app/build/outputs/apk/debug/*.apk
